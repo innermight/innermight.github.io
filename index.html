@@ -8,10 +8,56 @@
     <meta name="description" content="Надёжин Дмитрий Владимирович — Руководитель ИТ-отдела, Системный администратор. Опыт работы 13+ лет.">
     <meta name="keywords" content="Надёжин, системный администратор, IT руководитель, Тула, резюме">
     <meta name="author" content="Надёжин Дмитрий Владимирович">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://innermight.github.io/">
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/131824667" type="image/png">
     <meta property="og:title" content="Надёжин Дмитрий — Руководитель ИТ-отдела">
     <meta property="og:description" content="Руководитель ИТ-отдела, Системный администратор с опытом работы 13+ лет">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://innermight.github.io/">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/131824667">
     <title>Надёжин Дмитрий — Руководитель ИТ-отдела</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Надёжин Дмитрий Владимирович",
+      "alternateName": "Надёжин Дмитрий",
+      "jobTitle": ["Руководитель ИТ-отдела", "Системный администратор"],
+      "url": "https://innermight.github.io/",
+      "image": "https://avatars.githubusercontent.com/u/131824667",
+      "email": "mailto:dima.137.94@gmail.com",
+      "telephone": "+7-953-951-45-67",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Тула",
+        "addressCountry": "RU"
+      },
+      "sameAs": [
+        "https://github.com/innermight",
+        "https://set.ki/account/nnXWiMR",
+        "https://tula.hh.ru/resume/5d8dc77eff05409b550039ed1f6c4f50583534"
+      ],
+      "knowsAbout": [
+        "Управление ИТ-отделом",
+        "Windows Server",
+        "Active Directory",
+        "VMware ESXi",
+        "Hyper-V",
+        "Docker",
+        "MikroTik",
+        "VPN",
+        "MS Exchange",
+        "1С:Предприятие",
+        "MS SQL Server",
+        "Veeam Backup & Replication",
+        "Asterisk",
+        "Локальные LLM",
+        "RAG"
+      ]
+    }
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -594,9 +640,9 @@
                 this.mouse = { x: null, y: null };
                 this.isMobile = window.innerWidth <= 768;
                 this.isTouch = 'ontouchstart' in window;
-                this.connectionDistance = this.isMobile ? 100 : 150;
-                this.particleCount = this.isMobile ? 70 : 150;
-                this.disableGlow = this.isMobile || this.isTouch;
+                this.connectionDistance = this.isMobile ? 0 : 150;
+                this.particleCount = this.isMobile ? 36 : 150;
+                this.disableGlow = true;
                 this.colors = [
                     'rgba(0, 212, 255, ',    // бирюзовый
                     'rgba(123, 104, 238, ',  // индиго
@@ -673,20 +719,22 @@
                         this.ctx.fill();
                     }
                     
-                    for (let j = i + 1; j < this.particles.length; j++) {
-                        const p2 = this.particles[j];
-                        const dx = p.x - p2.x;
-                        const dy = p.y - p2.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (dist < this.connectionDistance) {
-                            const opacity = (1 - dist / this.connectionDistance) * 0.25;
-                            this.ctx.strokeStyle = 'rgba(0, 212, 255, ' + opacity + ')';
-                            this.ctx.lineWidth = 0.8;
-                            this.ctx.beginPath();
-                            this.ctx.moveTo(p.x, p.y);
-                            this.ctx.lineTo(p2.x, p2.y);
-                            this.ctx.stroke();
+                    if (this.connectionDistance > 0) {
+                        for (let j = i + 1; j < this.particles.length; j++) {
+                            const p2 = this.particles[j];
+                            const dx = p.x - p2.x;
+                            const dy = p.y - p2.y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            
+                            if (dist < this.connectionDistance) {
+                                const opacity = (1 - dist / this.connectionDistance) * 0.25;
+                                this.ctx.strokeStyle = 'rgba(0, 212, 255, ' + opacity + ')';
+                                this.ctx.lineWidth = 0.8;
+                                this.ctx.beginPath();
+                                this.ctx.moveTo(p.x, p.y);
+                                this.ctx.lineTo(p2.x, p2.y);
+                                this.ctx.stroke();
+                            }
                         }
                     }
                 });
@@ -768,7 +816,7 @@
                 const scrolled = window.pageYOffset;
                 const heroContainer = document.getElementById('heroContainer');
                 
-                if (heroContainer && scrolled < window.innerHeight) {
+                if (heroContainer && scrolled < window.innerHeight && window.innerWidth > 768) {
                     heroContainer.style.transform = `translateY(${scrolled * 0.3}px)`;
                     heroContainer.style.opacity = 1 - (scrolled / (window.innerHeight * 0.8));
                 }
